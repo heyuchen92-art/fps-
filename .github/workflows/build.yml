@@ -1,0 +1,28 @@
+name: Build IPA
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Project
+        run: xcodegen generate
+      - name: Build App
+        run: |
+          xcodebuild -project CyberFrontier.xcodeproj \
+            -scheme CyberFrontier \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Pack IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/CyberFrontier.app Payload/
+          zip -r CyberFrontier.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CyberFrontier-IPA
+          path: CyberFrontier.ipa
