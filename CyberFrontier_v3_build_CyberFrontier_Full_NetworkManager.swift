@@ -73,7 +73,6 @@ final class NetworkManager: NSObject, ObservableObject {
     private var _webSocketTask: URLSessionWebSocketTask?
     private var _wantsConnection: Bool = false
     private var _isConnected: Bool = false
-    private var _currentRoomCode: String = ""
     private var _messageRef: Int = 1
     private var _joinRef: Int = 0
     private var _reconnectAttempts: Int = 0
