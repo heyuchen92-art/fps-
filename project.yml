@@ -1,0 +1,19 @@
+name: CyberFrontier
+options:
+  bundleIdPrefix: com.custom
+targets:
+  CyberFrontier:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: .
+        excludes:
+          - "*.yml"
+          - "*.plist"
+          - "*.md"
+    settings:
+      base:
+        INFOPLIST_FILE: Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.custom.cyberfrontier
+        TARGETED_DEVICE_FAMILY: "2"
