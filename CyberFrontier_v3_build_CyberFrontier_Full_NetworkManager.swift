@@ -597,7 +597,7 @@ final class NetworkManager: NSObject, ObservableObject {
         let previousWork = _reconnectWorkItem
         _reconnectAttempts += 1
         let delay = min(5.0, Double(_reconnectAttempts) * 1.2)
-        let room = _currentRoomCode
+        let room = currentRoomCode
 
         let work = DispatchWorkItem { [weak self] in
             guard let self = self else { return }
