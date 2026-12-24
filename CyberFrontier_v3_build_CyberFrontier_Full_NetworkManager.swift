@@ -656,7 +656,7 @@ extension NetworkManager: URLSessionWebSocketDelegate {
             return
         }
         let gen = _connectionGeneration
-        let room = _currentRoomCode
+        let room = currentRoomCode
         stateLock.unlock()
 
         startHeartbeatTimer(generation: gen, task: webSocketTask)
