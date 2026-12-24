@@ -136,7 +136,7 @@ final class NetworkManager: NSObject, ObservableObject {
         _wantsConnection = true
         _isConnected = false
         _reconnectAttempts = 0
-        _currentRoomCode = sanitized
+        currentRoomCode = sanitized
         _connectionGeneration &+= 1
         let gen = _connectionGeneration
         stateLock.unlock()
