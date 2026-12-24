@@ -419,11 +419,11 @@ final class NetworkManager: NSObject, ObservableObject {
 
     func broadcast(event: String, payload: [String: Any]) {
         stateLock.lock()
-        guard _isConnected, !_currentRoomCode.isEmpty, let task = _webSocketTask else {
+        guard _isConnected, !currentRoomCode.isEmpty, let task = _webSocketTask else {
             stateLock.unlock()
             return
         }
-        let room = _currentRoomCode
+        let room = currentRoomCode
         let gen = _connectionGeneration
         let ref = nextRefLocked()
         stateLock.unlock()
