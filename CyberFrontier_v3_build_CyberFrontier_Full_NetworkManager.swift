@@ -201,14 +201,14 @@ final class NetworkManager: NSObject, ObservableObject {
     func disconnect(sendLeaveEvent: Bool = true) {
         stateLock.lock()
         let taskToCancel = _webSocketTask
-        let roomToLeave = _currentRoomCode
+        let roomToLeave = currentRoomCode
         let wasConnected = _isConnected
         let workToCancel = _reconnectWorkItem
         let leaveRef = nextRefLocked()
         let leaveChannelRef = nextRefLocked()
         _wantsConnection = false
         _isConnected = false
-        _currentRoomCode = ""
+        currentRoomCode = ""
         _webSocketTask = nil
         _reconnectWorkItem = nil
         _reconnectAttempts = 0
